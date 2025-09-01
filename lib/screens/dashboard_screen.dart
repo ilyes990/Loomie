@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../widgets/mascot_widget.dart';
 import '../widgets/task_row_widget.dart';
+import 'task_detail_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -126,7 +127,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               children: [
                 Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                      const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                   child: Text(
                     'Today\'s Tasks',
                     style: GoogleFonts.poppins(
@@ -181,6 +182,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           itemCount: _tasks.length,
                           itemBuilder: (context, index) {
                             final task = _tasks[index];
+
                             return TaskRowWidget(
                               title: task.title,
                               category: task.category,
@@ -189,6 +191,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               onTap: () => _toggleTask(task.id),
                               onEdit: () => _editTask(task.id),
                               onDelete: () => _deleteTask(task.id),
+                              onHeroTap: () => _viewTaskDetail(task),
                             );
                           },
                         ),
@@ -199,6 +202,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'add_task_fab',
         onPressed: () => Navigator.pushNamed(context, '/add_task'),
         child: const Icon(Icons.add),
       ),
@@ -225,6 +229,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
     setState(() {
       _tasks.removeWhere((task) => task.id == taskId);
     });
+  }
+
+  void _viewTaskDetail(Task task) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => TaskDetailScreen(
+          taskId: task.id,
+          title: task.title,
+          category: task.category,
+          categoryColor: task.categoryColor,
+          isCompleted: task.isCompleted,
+        ),
+      ),
+    );
   }
 }
 

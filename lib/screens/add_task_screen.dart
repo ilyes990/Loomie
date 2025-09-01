@@ -60,7 +60,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 fontWeight: FontWeight.w500,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             TextField(
               controller: _titleController,
               decoration: InputDecoration(
@@ -81,7 +81,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 fontWeight: FontWeight.w500,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             DropdownButtonFormField<String>(
               value: _selectedCategory,
               decoration: InputDecoration(
@@ -127,7 +127,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 fontWeight: FontWeight.w500,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             GestureDetector(
               onTap: _selectDate,
               child: Container(

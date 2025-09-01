@@ -85,7 +85,8 @@ class LoomieApp extends StatelessWidget {
         ),
       ),
       cardTheme: CardTheme(
-        elevation: 2,
+        elevation: 3,
+        shadowColor: Colors.black.withOpacity(0.1),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
         ),
@@ -120,6 +121,7 @@ class LoomieApp extends StatelessWidget {
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: Color(0xFF7C83FD),
         foregroundColor: Colors.white,
+        elevation: 6,
       ),
     );
   }
@@ -172,7 +174,8 @@ class LoomieApp extends StatelessWidget {
         ),
       ),
       cardTheme: CardTheme(
-        elevation: 2,
+        elevation: 3,
+        shadowColor: Colors.black.withOpacity(0.2),
         color: const Color(0xFF2E2E2E),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
@@ -208,6 +211,7 @@ class LoomieApp extends StatelessWidget {
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: Color(0xFF7C83FD),
         foregroundColor: Colors.white,
+        elevation: 6,
       ),
     );
   }

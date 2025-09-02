@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'screens/add_task_screen.dart';
 import 'screens/calendar_screen.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/goals_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/settings_screen.dart';
@@ -23,7 +23,7 @@ class LoomieApp extends StatelessWidget {
       theme: _buildTheme(),
       darkTheme: _buildDarkTheme(),
       themeMode: ThemeMode.system,
-      initialRoute: '/onboarding',
+      initialRoute: '/goals',
       routes: {
         '/onboarding': (context) => const OnboardingScreen(),
         '/login': (context) => const LoginScreen(),
@@ -32,6 +32,7 @@ class LoomieApp extends StatelessWidget {
         '/calendar': (context) => const CalendarScreen(),
         '/wake_up': (context) => const WakeUpScreen(),
         '/settings': (context) => const SettingsScreen(),
+        '/goals': (context) => const GoalsScreen(),
       },
       debugShowCheckedModeBanner: false,
     );
@@ -51,37 +52,49 @@ class LoomieApp extends StatelessWidget {
         onBackground: Colors.black87,
       ),
       textTheme: TextTheme(
-        headlineLarge: GoogleFonts.poppins(
+        headlineLarge: const TextStyle(
+          fontFamily: 'SF Pro Display',
           fontSize: 32,
           fontWeight: FontWeight.bold,
           color: Colors.black87,
+          letterSpacing: -0.5,
         ),
-        headlineMedium: GoogleFonts.poppins(
+        headlineMedium: const TextStyle(
+          fontFamily: 'SF Pro Display',
           fontSize: 24,
           fontWeight: FontWeight.w600,
           color: Colors.black87,
+          letterSpacing: -0.3,
         ),
-        headlineSmall: GoogleFonts.poppins(
+        headlineSmall: const TextStyle(
+          fontFamily: 'SF Pro Display',
           fontSize: 20,
           fontWeight: FontWeight.w600,
           color: Colors.black87,
+          letterSpacing: -0.2,
         ),
-        titleLarge: GoogleFonts.poppins(
+        titleLarge: const TextStyle(
+          fontFamily: 'SF Pro Display',
           fontSize: 18,
           fontWeight: FontWeight.w500,
           color: Colors.black87,
         ),
-        bodyLarge: GoogleFonts.inter(
+        bodyLarge: const TextStyle(
+          fontFamily: 'SF Pro Text',
           fontSize: 16,
           color: Colors.black87,
+          letterSpacing: 0.1,
         ),
-        bodyMedium: GoogleFonts.inter(
+        bodyMedium: const TextStyle(
+          fontFamily: 'SF Pro Text',
           fontSize: 14,
           color: Colors.black87,
         ),
-        bodySmall: GoogleFonts.inter(
+        bodySmall: const TextStyle(
+          fontFamily: 'SF Pro Text',
           fontSize: 12,
           color: Colors.black54,
+          letterSpacing: 0.2,
         ),
       ),
       cardTheme: CardTheme(
@@ -99,7 +112,8 @@ class LoomieApp extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          textStyle: GoogleFonts.poppins(
+          textStyle: const TextStyle(
+            fontFamily: 'SF Pro Display',
             fontSize: 16,
             fontWeight: FontWeight.w600,
           ),
@@ -116,7 +130,10 @@ class LoomieApp extends StatelessWidget {
         ),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        labelStyle: GoogleFonts.inter(color: Colors.black54),
+        labelStyle: const TextStyle(
+          fontFamily: 'SF Pro Text',
+          color: Colors.black54,
+        ),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: Color(0xFF7C83FD),
@@ -140,37 +157,49 @@ class LoomieApp extends StatelessWidget {
         onBackground: Colors.white,
       ),
       textTheme: TextTheme(
-        headlineLarge: GoogleFonts.poppins(
+        headlineLarge: const TextStyle(
+          fontFamily: 'SF Pro Display',
           fontSize: 32,
           fontWeight: FontWeight.bold,
           color: Colors.white,
+          letterSpacing: -0.5,
         ),
-        headlineMedium: GoogleFonts.poppins(
+        headlineMedium: const TextStyle(
+          fontFamily: 'SF Pro Display',
           fontSize: 24,
           fontWeight: FontWeight.w600,
           color: Colors.white,
+          letterSpacing: -0.3,
         ),
-        headlineSmall: GoogleFonts.poppins(
+        headlineSmall: const TextStyle(
+          fontFamily: 'SF Pro Display',
           fontSize: 20,
           fontWeight: FontWeight.w600,
           color: Colors.white,
+          letterSpacing: -0.2,
         ),
-        titleLarge: GoogleFonts.poppins(
+        titleLarge: const TextStyle(
+          fontFamily: 'SF Pro Display',
           fontSize: 18,
           fontWeight: FontWeight.w500,
           color: Colors.white,
         ),
-        bodyLarge: GoogleFonts.inter(
+        bodyLarge: const TextStyle(
+          fontFamily: 'SF Pro Text',
           fontSize: 16,
           color: Colors.white,
+          letterSpacing: 0.1,
         ),
-        bodyMedium: GoogleFonts.inter(
+        bodyMedium: const TextStyle(
+          fontFamily: 'SF Pro Text',
           fontSize: 14,
           color: Colors.white,
         ),
-        bodySmall: GoogleFonts.inter(
+        bodySmall: const TextStyle(
+          fontFamily: 'SF Pro Text',
           fontSize: 12,
           color: Colors.white70,
+          letterSpacing: 0.2,
         ),
       ),
       cardTheme: CardTheme(
@@ -189,7 +218,8 @@ class LoomieApp extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          textStyle: GoogleFonts.poppins(
+          textStyle: const TextStyle(
+            fontFamily: 'SF Pro Display',
             fontSize: 16,
             fontWeight: FontWeight.w600,
           ),
@@ -206,7 +236,10 @@ class LoomieApp extends StatelessWidget {
         ),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        labelStyle: GoogleFonts.inter(color: Colors.white70),
+        labelStyle: const TextStyle(
+          fontFamily: 'SF Pro Text',
+          color: Colors.white70,
+        ),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: Color(0xFF7C83FD),

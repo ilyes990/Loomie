@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../widgets/mascot_widget.dart';
 import '../widgets/task_row_widget.dart';
@@ -59,7 +58,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       appBar: AppBar(
         title: Text(
           'Loomie',
-          style: GoogleFonts.poppins(
+          style: TextStyle(
+            fontFamily: 'SF Pro Display',
             fontWeight: FontWeight.bold,
             color: Theme.of(context).colorScheme.primary,
           ),
@@ -67,6 +67,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
+          IconButton(
+            icon: Image.asset(
+              'assets/icons/goals_icon.png',
+              width: 20,
+              height: 20,
+            ),
+            onPressed: () => Navigator.pushNamed(context, '/goals'),
+          ),
           IconButton(
             icon: const Icon(Icons.calendar_today),
             onPressed: () => Navigator.pushNamed(context, '/calendar'),
@@ -95,14 +103,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         children: [
                           Text(
                             '$greeting, User! 🌅',
-                            style: GoogleFonts.poppins(
+                            style: const TextStyle(
+                              fontFamily: 'SF Pro Display',
                               fontSize: 20,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           Text(
                             'You have ${_tasks.where((t) => !t.isCompleted).length} tasks for today',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(
+                              fontFamily: 'SF Pro Text',
                               fontSize: 14,
                               color: Theme.of(context)
                                   .textTheme
@@ -130,7 +140,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                   child: Text(
                     'Today\'s Tasks',
-                    style: GoogleFonts.poppins(
+                    style: const TextStyle(
+                      fontFamily: 'SF Pro Display',
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                     ),
@@ -153,7 +164,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               const SizedBox(height: 16),
                               Text(
                                 'No tasks yet',
-                                style: GoogleFonts.poppins(
+                                style: TextStyle(
+                                  fontFamily: 'SF Pro Display',
                                   fontSize: 18,
                                   fontWeight: FontWeight.w500,
                                   color: Theme.of(context)
@@ -166,7 +178,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               const SizedBox(height: 8),
                               Text(
                                 'Add your first task to get started!',
-                                style: GoogleFonts.inter(
+                                style: TextStyle(
+                                  fontFamily: 'SF Pro Text',
                                   fontSize: 14,
                                   color: Theme.of(context)
                                       .textTheme
